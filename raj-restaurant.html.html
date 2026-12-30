@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAJ Restaurant, Waidhan | Order on WhatsApp</title>
+<meta name="description" content="RAJ Restaurant, Waidhan, Singrauli. Family dining, delivery and takeaway. Order directly on WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Yatra+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff4da;--card:#fffaf0;--ink:#2a160d;--soft:#5e4030;--red:#c62f1b;--gold:#f4b400;--green:#0b7a3e;--tan:#d8bfa0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#ead7b0}
+body{max-width:480px;min-height:100vh;margin:0 auto;padding:env(safe-area-inset-top) 0 104px;background:var(--bg);color:var(--ink);font:16px/1.4 Hind,system-ui,sans-serif;overflow-wrap:anywhere}
+.awning{height:24px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--bg) 14px 28px);border-bottom:4px solid var(--red)}
+.wrap,header,footer{padding:0 14px}
+h1,h2,.line b,#sub,#total{font-family:'Yatra One',Georgia,serif;font-weight:400}
+h1,h2{color:var(--red);margin:0;line-height:1.2}
+header{text-align:center;padding-top:14px}
+h1{font-size:2.1rem;padding:14px 10px;background:var(--card);border:5px double var(--ink);border-radius:10px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--red)}
+header svg{display:block;margin:12px auto 6px}
+header p{margin:3px 0;color:var(--soft)}header .punch{font-size:1.1rem;font-weight:600;color:var(--ink)}
+#status{font-weight:600;color:var(--ink)}
+button,.act a{font:600 15px Hind,system-ui,sans-serif;min-height:48px;min-width:48px;background:var(--card);color:var(--red);border:2px solid var(--red);border-radius:12px;padding:6px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.primary,#review,.act a[href="#menu"]{background:var(--green);border-color:var(--green);color:#fff}
+button:disabled{background:var(--tan);border-color:var(--tan);color:var(--ink);cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.act,.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.act a{flex:1;display:grid;place-items:center}.act a[href="#menu"]{flex-basis:100%;font-size:18px}
+.row>button{flex:1}
+input,textarea{width:100%;min-height:48px;padding:10px 12px;font:16px Hind,sans-serif;color:var(--ink);background:#fff;border:1px solid #8a6a4a;border-radius:12px}
+label{display:block;margin-top:10px;font-weight:600}
+#rail{position:sticky;top:env(safe-area-inset-top);z-index:2;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:var(--bg);border-bottom:2px solid var(--gold)}
+#rail button{white-space:nowrap;border:1px solid var(--tan);background:var(--gold);color:var(--ink)}
+section{scroll-margin-top:72px;margin-top:22px}h2{font-size:1.6rem;text-align:center}
+.orn{display:block;margin:2px auto 8px}
+.item{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:10px;background:var(--card);border:1px solid var(--tan);border-radius:14px}
+.info{flex:1;min-width:0}.line span{display:block;font-weight:600}.line b{font-size:1.15rem;color:var(--red)}
+small{display:block;color:var(--soft)}
+.mark{flex:none;width:16px;height:16px;border:2px solid var(--green);border-radius:3px;display:grid;place-items:center}
+.mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.nv{border-color:#7d1f12}.nv::after{background:#7d1f12}
+.step{display:flex;align-items:center}.step span{min-width:26px;text-align:center;font-weight:600}.step button{width:48px;padding:0;font-size:22px}
+footer{margin-top:28px;padding-top:12px;text-align:center;border-top:4px double var(--tan)}
+#bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:5px solid var(--red)}
+#total{font-size:1.1rem}
+dialog{width:min(100% - 16px,460px);max-height:92vh;padding:14px;background:var(--bg);color:var(--ink);border:1px solid var(--tan);border-top:8px solid var(--red);border-radius:14px}
+dialog::backdrop{background:#2a160db3}
+.err{color:var(--ink);font-weight:600}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<p id="test" class="err" hidden>Test number in use</p>
+<div class="awning" aria-hidden="true"></div>
+<header>
+<h1 id="name"></h1>
+<svg width="190" height="133" viewBox="0 0 200 140" aria-hidden="true" fill="none" stroke-linecap="round">
+<circle cx="100" cy="70" r="68" fill="#f4b400"/>
+<path d="M78 56c-10-10 8-16-2-28M100 52c-10-12 8-20-2-34M122 56c-10-10 8-16-2-28" stroke="#2a160d" stroke-width="4"/>
+<path d="M54 76c8-24 84-24 92 0z" fill="#c62f1b"/>
+<path d="M82 68h.1M101 64h.1M119 69h.1" stroke="#fff4da" stroke-width="7"/>
+<path d="M44 76h112c-4 28-26 44-56 44S48 104 44 76z" fill="#2a160d"/>
+<path d="M38 76h124M42 82c-22-6-20 18 9 13M158 82c22-6 20 18-9 13" stroke="#2a160d" stroke-width="6"/>
+<path d="M66 96h68" stroke="#f4b400" stroke-width="4" stroke-dasharray="1 10"/>
+</svg>
+<p class="punch">Order directly on WhatsApp — Delivery &amp; Takeaway</p>
+<p id="tag"></p><p id="addr"></p>
+<p id="status" aria-live="polite"></p><p id="closed" hidden>We may be closed right now. You can still send your order and wait for confirmation.</p>
+<nav class="act" id="acts" aria-label="Contact"></nav>
+</header>
+<main class="wrap" id="menu">
+<div class="row" id="modes"></div>
+<input id="q" type="search" maxlength="40" placeholder="Search dishes" aria-label="Search dishes">
+<div class="row" id="filters"></div>
+<p><small>Sample menu — verify items &amp; prices with owner</small></p>
+<nav id="rail" aria-label="Menu categories"></nav>
+<div id="list"></div>
+<p id="none" hidden>No dishes match. Clear the search or choose All.</p>
+</main>
+<footer><p id="faddr"></p><p id="fhours"></p><nav class="act" id="flinks"></nav><p>Planning a family dinner or party? Call or message us.</p></footer>
+<div id="bar"><span id="total" aria-live="polite"></span><button id="review">Review order</button></div>
+<dialog id="slip" aria-labelledby="st">
+<h2 id="st">Your order slip</h2>
+<div id="lines"></div><p><b id="sub"></b></p><p id="dnote"></p>
+<div class="row" id="modes2"></div>
+<div id="fields"></div>
+<p id="msg" role="alert" class="err"></p>
+<textarea id="fallback" rows="8" readonly hidden aria-label="Order text to copy"></textarea>
+<div class="row"><button class="primary" id="send"></button><button id="close">Back to menu</button></div>
+</dialog>
+<script>
+"use strict";
+const SITE_CONFIG={
+ name:"RAJ Restaurant",
+ tagline:"Fresh Family Dining & Direct Takeaway",
+ address:"Waidhan, Singrauli, Madhya Pradesh (verify exact address with owner)",
+ mapsUrl:"",            // https:// Google Maps link
+ hoursDisplay:"11:00 AM – 11:00 PM (verify with owner)",
+ openHour:11, closeHour:23,
+ waNumber:"",           // 10 digits, no 91
+ tel:"",
+ email:"",
+ deliveryNote:"Delivery area & charges confirmed on WhatsApp",
+ allowUrlOverrides:false,
+ menu:[
+ // [id, category, name, price, veg, short description]
+ ["n1","North Indian","Dal Tadka",120,true],
+ ["n2","North Indian","Paneer Butter Masala",210,true,"Cottage cheese in tomato gravy"],
+ ["n3","North Indian","Mix Veg",150,true],
+ ["n4","North Indian","Chicken Curry",240,false,"Home-style onion tomato gravy"],
+ ["t1","Tandoor & Breads","Tandoori Roti",15,true],
+ ["t2","Tandoor & Breads","Butter Naan",45,true],
+ ["t3","Tandoor & Breads","Paneer Tikka",220,true],
+ ["t4","Tandoor & Breads","Tandoori Chicken (Half)",260,false],
+ ["c1","Indo-Chinese","Veg Hakka Noodles",110,true],
+ ["c2","Indo-Chinese","Veg Manchurian",130,true],
+ ["c3","Indo-Chinese","Chilli Chicken",220,false],
+ ["r1","Rice & Biryani","Jeera Rice",100,true],
+ ["r2","Rice & Biryani","Veg Biryani",160,true],
+ ["r3","Rice & Biryani","Chicken Biryani",220,false],
+ ["s1","Snacks","Veg Pakora",80,true],
+ ["s2","Snacks","French Fries",90,true],
+ ["s3","Snacks","Egg Omelette",60,false],
+ ["b1","Beverages","Masala Chai",20,true],
+ ["b2","Beverages","Sweet Lassi",60,true],
+ ["b3","Beverages","Fresh Lime Soda",50,true]
+ ].map(([id,category,name,price,veg,desc=""])=>({id,category,name,price,veg,desc}))
+};
+const C=SITE_CONFIG,$=id=>document.getElementById(id),KEY="raj-order-v1";
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,fn,label)=>{const b=el("button",text);b.type="button";b.onclick=fn;if(label)b.setAttribute("aria-label",label);return b};
+const clean=(v,max)=>String(v??"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,max);
+const FIELDS={name:["Name",60],phone:["10-digit mobile number",10],addr:["Address and landmark",160],time:["Preferred pickup time",40],note:["Cooking note (optional)",140]};
+let cart={},form={},mode="Delivery",diet="All",wa=C.waNumber,tel=C.tel;
+
+try{const s=JSON.parse(localStorage.getItem(KEY));
+ if(s&&typeof s==="object"){
+  C.menu.forEach(m=>{const n=s.cart?.[m.id];if(Number.isInteger(n)&&n>0&&n<=25)cart[m.id]=n});
+  for(const k in FIELDS)if(typeof s.form?.[k]==="string")form[k]=clean(s.form[k],FIELDS[k][1]);
+  if(s.mode==="Pickup")mode="Pickup";
+ }}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cart,form,mode}))}catch(e){}};
+
+if(C.allowUrlOverrides){
+ const u=new URL(location.href),p=u.searchParams,ok=v=>/^[6-9]\d{9}$/.test(v||"");
+ if(ok(p.get("wa"))){wa=p.get("wa");$("test").hidden=false}
+ if(ok(p.get("tel"))){tel=p.get("tel");$("test").hidden=false}
+ if(p.get("reset")==="1"){cart={};form={};save();p.delete("reset");history.replaceState(null,"",u)}
+}
+
+const items=()=>C.menu.filter(m=>cart[m.id]);
+const subtotal=()=>items().reduce((t,m)=>t+m.price*cart[m.id],0);
+const steppers=[];
+function stepper(m){
+ const box=el("div",null,"step"),n=el("span",cart[m.id]||0);
+ box.append(btn("−",()=>change(m.id,-1),"Remove one "+m.name),n,btn("+",()=>change(m.id,1),"Add one "+m.name));
+ steppers.push([m.id,n]);return box;
+}
+function change(id,d){
+ const n=Math.max(0,Math.min(25,(cart[id]||0)+d));
+ if(n)cart[id]=n;else delete cart[id];
+ save();update();if($("slip").open)drawLines();
+}
+function update(){
+ steppers.forEach(([id,n])=>n.textContent=cart[id]||0);
+ const count=items().reduce((t,m)=>t+cart[m.id],0);
+ $("total").textContent=count?`${count} item${count>1?"s":""}, ₹${subtotal()}`:"Your order is empty";
+ $("review").disabled=!count;
+}
+function row(m,control){
+ const r=el("div",null,"item"),mk=el("span",null,"mark"+(m.veg?"":" nv")),info=el("div",null,"info"),line=el("div",null,"line");
+ mk.setAttribute("role","img");mk.setAttribute("aria-label",m.veg?"Veg":"Non-veg");
+ line.append(el("span",m.name),el("b","₹"+m.price));
+ info.append(line);if(m.desc)info.append(el("small",m.desc));
+ r.append(mk,info,control);return r;
+}
+const ornament=()=>{const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
+ s.setAttribute("viewBox","0 0 160 10");s.setAttribute("width","160");s.setAttribute("height","10");s.setAttribute("class","orn");s.setAttribute("aria-hidden","true");
+ p.setAttribute("d","M0 5h68M92 5h68M80 1l5 4-5 4-5-4z");p.setAttribute("stroke","#c62f1b");p.setAttribute("fill","none");s.append(p);return s};
+
+const sections=[...new Set(C.menu.map(m=>m.category))].map(cat=>{
+ const s=el("section"),tab=btn(cat,()=>s.scrollIntoView());
+ s.append(el("h2",cat),ornament());
+ const rows=C.menu.filter(m=>m.category===cat).map(m=>{const r=row(m,stepper(m));s.append(r);return[m,r]});
+ $("list").append(s);$("rail").append(tab);return{s,tab,rows};
+});
+function filter(){
+ const q=$("q").value.trim().toLowerCase();let any=false;
+ sections.forEach(({s,tab,rows})=>{let show=false;
+  rows.forEach(([m,r])=>{const ok=m.name.toLowerCase().includes(q)&&(diet==="All"||m.veg===(diet==="Veg"));r.hidden=!ok;show=show||ok});
+  s.hidden=tab.hidden=!show;any=any||show});
+ $("none").hidden=any;
+}
+function toggles(host,values,get,set){
+ values.forEach(v=>{const b=btn(v,()=>{set(v);press()});b.dataset.v=v;b.get=get;$(host).append(b)});
+}
+const press=()=>document.querySelectorAll("button[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.get()===b.dataset.v));
+const setMode=v=>{mode=v;save();drawFields()};
+toggles("modes",["Delivery","Pickup"],()=>mode,setMode);
+toggles("modes2",["Delivery","Pickup"],()=>mode,setMode);
+toggles("filters",["All","Veg","Non-Veg"],()=>diet,v=>{diet=v;filter()});
+
+function drawLines(){
+ $("lines").replaceChildren();
+ const keep=steppers.length;
+ items().forEach(m=>$("lines").append(row(m,stepper(m))));
+ steppers.splice(keep);
+ $("sub").textContent="Food subtotal: ₹"+subtotal();
+}
+function drawFields(){
+ $("fields").replaceChildren();
+ ["name","phone",mode==="Delivery"?"addr":"time","note"].forEach(k=>{
+  const [text,max]=FIELDS[k],l=el("label",text),i=el(k==="addr"||k==="note"?"textarea":"input");
+  i.maxLength=max;i.value=form[k]||"";if(k==="phone"){i.type="tel";i.inputMode="numeric"}
+  i.oninput=()=>{form[k]=i.value;save()};l.append(i);$("fields").append(l);
+ });
+ $("msg").textContent="";$("fallback").hidden=true;
+}
+function message(f){
+ return[`${C.name} order (${mode})`,`Name: ${f.name}`,`Phone: ${f.phone}`,
+ mode==="Delivery"?`Address: ${f.addr}`:`Pickup time: ${f.time}`,"",
+ ...items().map(m=>`${cart[m.id]} × ${m.name} @ ₹${m.price} = ₹${cart[m.id]*m.price}`),"",
+ `Food subtotal: ₹${subtotal()}`,`Delivery note: ${C.deliveryNote}`,`Cooking note: ${f.note||"None"}`].join("\n");
+}
+$("send").onclick=()=>{
+ const f={};for(const k in FIELDS)f[k]=clean(form[k],FIELDS[k][1]);
+ const say=t=>$("msg").textContent=t;
+ if(!items().length)return say("Add at least one dish first.");
+ if(!f.name)return say("Enter your name.");
+ if(!/^[6-9]\d{9}$/.test(f.phone))return say("Enter a valid 10-digit Indian mobile number.");
+ if(mode==="Delivery"&&!f.addr)return say("Enter your address and landmark.");
+ if(mode==="Pickup"&&!f.time)return say("Enter your preferred pickup time.");
+ const text=message(f);
+ if(/^[6-9]\d{9}$/.test(wa)){
+  if(window.top!==window.self)return say("Open this website directly in your browser to send the order.");
+  window.open(`https://wa.me/91${wa}?text=${encodeURIComponent(text)}`,"_blank","noopener,noreferrer");
+  return say(`Press Send in WhatsApp. ${C.name} will confirm your order.`);
+ }
+ const manual=()=>{const t=$("fallback");t.value=text;t.hidden=false;t.select();say("Select and copy the text below, then send it to the restaurant.")};
+ if(!navigator.clipboard)return manual();
+ navigator.clipboard.writeText(text).then(()=>say("Order text copied. Send it to the restaurant."),manual);
+};
+
+function links(host,withOrder){
+ const d=String(tel).replace(/\D/g,"");
+ [["Order now",withOrder?"#menu":""],["Call to book",d.length>=10?"tel:"+(d.length===10?"+91":"")+d:""],["Directions",C.mapsUrl],["Email",C.email?"mailto:"+C.email:""]].forEach(([t,h])=>{
+  if(!/^(https:|tel:|mailto:|#menu$)/.test(h))return;
+  const a=el("a",t);a.href=h;if(h.startsWith("https:")){a.target="_blank";a.rel="noopener noreferrer"}$(host).append(a);
+ });
+}
+function clock(){
+ const h=Number(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Kolkata"}).format(new Date()));
+ const open=h>=C.openHour&&h<C.closeHour;
+ $("status").textContent=open?"Open now":"Closed now";$("closed").hidden=open;
+}
+$("name").textContent=C.name;$("tag").textContent=C.tagline;
+$("addr").textContent=$("faddr").textContent=C.address;
+$("fhours").textContent="Hours: "+C.hoursDisplay;$("dnote").textContent=C.deliveryNote;
+$("send").textContent=/^[6-9]\d{9}$/.test(wa)?"Send order on WhatsApp":"Copy order text";
+links("acts",true);links("flinks",false);
+$("q").oninput=filter;
+$("review").onclick=()=>{drawLines();drawFields();$("slip").showModal()};
+$("close").onclick=()=>$("slip").close();
+press();drawFields();update();clock();setInterval(clock,60000);
+</script>
+</body>
+</html>
